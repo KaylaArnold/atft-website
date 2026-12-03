@@ -9,6 +9,9 @@ import {
   DAILY_DRIP_THANKSGIVING_FLASH_END_EXCLUSIVE,
   DAILY_DRIP_THANKSGIVING_FLASH_START,
   DAILY_DRIP_TUITION_START,
+  MINI_DRIPPERS_DECEMBER_OFFER_END,
+  MINI_DRIPPERS_DECEMBER_OFFER_START,
+  getPublicCohortCheckoutTier,
   getCurrentDailyDripTier,
   isAtftCommunityAccessOpen,
   isDailyDripEarlyCheckoutWindow,
@@ -58,11 +61,29 @@ test("year-round ATFT Community Access opens when the Black Friday sale closes",
   assert.equal(isAtftCommunityAccessOpen(ATFT_COMMUNITY_ACCESS_START + 31_536_000), true)
 })
 
-test("the $299 cohort deposit checkout remains open after the Black Friday sale", () => {
+test("legacy $299 webhook continues to recognize payments already made on the old link", () => {
   assert.equal(isDailyDripEarlyCheckoutWindow(ATFT_COMMUNITY_ACCESS_START - 1), true)
   assert.equal(isDailyDripEarlyCheckoutWindow(ATFT_COMMUNITY_ACCESS_START), true)
   assert.equal(isDailyDripEarlyCheckoutWindow(DAILY_DRIP_EARLY_END_EXCLUSIVE - 1), true)
   assert.equal(isDailyDripEarlyCheckoutWindow(DAILY_DRIP_EARLY_END_EXCLUSIVE), false)
+})
+
+test("December only exposes the $99 cohort checkout and closes at midnight Eastern", () => {
+  const start = Date.parse("2026-12-03T05:00:00Z") / 1000
+  const end = Date.parse("2027-01-01T05:00:00Z") / 1000
+  assert.equal(MINI_DRIPPERS_DECEMBER_OFFER_START, start)
+  assert.equal(MINI_DRIPPERS_DECEMBER_OFFER_END, end)
+  assert.equal(getPublicCohortCheckoutTier("flash", start - 1), null)
+  assert.equal(getPublicCohortCheckoutTier("flash", start), "flash")
+  assert.equal(getPublicCohortCheckoutTier("flash", end - 0.001), "flash")
+  assert.equal(getPublicCohortCheckoutTier("flash", end), null)
+  for (const tier of ["early", "standard", "unknown", null]) {
+    assert.equal(getPublicCohortCheckoutTier(tier, start), null)
+  }
+  assert.equal(isDailyDripFlashCheckoutWindow(start - 1), false)
+  assert.equal(isDailyDripFlashCheckoutWindow(start), true)
+  assert.equal(isDailyDripFlashCheckoutWindow(end - 1), true)
+  assert.equal(isDailyDripFlashCheckoutWindow(end), false)
 })
 
 test("public enrollment phase switches at the same boundaries", () => {

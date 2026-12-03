@@ -29,7 +29,7 @@ export default function AboutCTA() {
             Explore Programs
           </Link>
           <Link href={SITE_CONFIG.dailyDripUrl} className="inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-semibold transition-all duration-200" style={{ color: "#F9F6F0", border: "1px solid rgba(201,168,76,0.4)" }}>
-            Explore 5% Daily Drip™
+            Explore Mini Drippers™
           </Link>
         </div>
 

@@ -17,7 +17,7 @@ export default function DailyDripClosing() {
           <p className="text-sm mt-8 text-brand-brown">Already a member? <a href={SITE_CONFIG.communityUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold hover:underline">Access the ATFT community</a>.</p>
         </div>
         <div className="mt-8 text-left rounded-xl p-5" style={{ border: "1px solid rgba(201,168,76,0.18)" }}>
-          <p className="text-xs leading-relaxed text-brand-brown"><strong className="text-brand-black">Trading Risk Disclaimer:</strong> Trading involves substantial risk, including possible loss of capital. This is an educational program, not personalized financial advice. The 5% Daily Drip™ strategy does not guarantee daily profits or investment returns. Individual results vary. Please review our <Link href="/disclaimer" className="text-gold hover:underline">full trading disclaimer</Link>.</p>
+          <p className="text-xs leading-relaxed text-brand-brown"><strong className="text-brand-black">Trading Risk Disclaimer:</strong> Trading involves substantial risk, including possible loss of capital. This is an educational program, not personalized financial advice. Trading strategies taught in Mini Drippers™ do not guarantee daily profits or investment returns. Individual results vary. Please review our <Link href="/disclaimer" className="text-gold hover:underline">full trading disclaimer</Link>.</p>
         </div>
       </div>
     </section>

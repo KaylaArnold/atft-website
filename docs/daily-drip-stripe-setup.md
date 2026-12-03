@@ -1,4 +1,12 @@
-# 5% Daily Drip™ Stripe setup
+# Mini Drippers™ Stripe setup
+
+## December 2026 cutover
+
+The public site only routes the $99 deposit / $99 monthly offer from December 3 through December 31, 2026 Eastern Time. It reuses the configured flash link and $99 monthly Price. Before publishing, verify in live Stripe that the flash link is active, takes the correct one-time $99 deposit, saves the payment method for off-session use, and clearly authorizes six $99 tuition payments. Verify the webhook maps that exact link ID to the $99 monthly Price. Stripe product names and checkout copy are managed separately from the website.
+
+At cutover, deactivate the old $99 deposit / $299 monthly Payment Link so previously shared direct URLs cannot take new payments. Keep the legacy webhook IDs and prices configured for previously paid checkouts and retries; do not modify existing subscription schedules. At midnight Eastern on January 1, deactivate the $99/$99 Payment Link in Stripe too. The website cutoff alone cannot deactivate direct Stripe links.
+
+The cohort begins January 4, 2027; the first scheduled tuition payment remains January 1. For Vercel Production, the approved destination for `STRIPE_DAILY_DRIP_FLASH_PAYMENT_LINK_URL` is `https://buy.stripe.com/8x25kD3VVgc59KWcEab3q0s`. Continue to use test links in sandbox and Preview when testing payments.
 
 ## Production webhook
 
@@ -64,7 +72,7 @@ Because sandbox testing occurs before October 27, set `STRIPE_DAILY_DRIP_LIVEMOD
 7. Complete checkout again with the same email and confirm no second cohort schedule appears.
 8. Send a signed test event with the wrong Payment Link ID and confirm it is ignored.
 9. Test an invalid or missing reusable card and confirm the Customer, Checkout Session, and PaymentIntent receive `atft_daily_drip_status=scheduling_failed`, the webhook returns HTTP 500, and the failed delivery is visible for recovery in Stripe Workbench.
-10. Confirm Tier 1 events outside October 27–29 Eastern and Tier 2 events outside October 30–December 15 Eastern are rejected and create no schedule.
+10. With the sandbox bypass off, confirm $99 tuition events are accepted only during the historical October 27–29 and November 26–27 windows or the December 3–31 window (all Eastern). Keep the old $299 direct Payment Link inactive while preserving webhook recovery for past payments.
 
 Do not put the live Payment Link URL into the production environment until this checklist passes. Before launch, perform one controlled live-mode enrollment and inspect the resulting schedule before making the link public.
 
