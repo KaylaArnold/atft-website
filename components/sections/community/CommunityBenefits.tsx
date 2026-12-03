@@ -13,13 +13,8 @@ const LEARNING_TOPICS = [
 
 export default function CommunityBenefits() {
   return (
-    <section id="mini-drippers" aria-labelledby="mini-drippers-details" className="section-padding scroll-mt-20 bg-brand-white">
+    <section id="mini-drippers" className="section-padding scroll-mt-20 bg-brand-white">
       <div className="max-w-site mx-auto px-6 space-y-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-brown">Six-month cohort</p>
-          <h2 id="mini-drippers-details" className="mt-3 font-display text-4xl font-bold text-brand-black lg:text-5xl">Inside Mini Drippers™</h2>
-          <p className="mt-4 text-base leading-relaxed text-brand-brown">Build trading knowledge while strengthening the discipline, patience, and confidence you need to make your own decisions.</p>
-        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="relative min-h-[420px] overflow-hidden rounded-2xl">
             <Image src="/images/arletta-teaching.jpg" alt="Coach Arletta teaching trading education" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />

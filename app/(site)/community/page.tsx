@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function CommunityPage() {
   return (
-    <div className="pt-[72px]">
+    <>
       <CommunityHero />
-      <DailyDripEnrollment />
       <CommunityBenefits />
+      <DailyDripEnrollment />
       <DailyDripClosing />
-    </div>
+    </>
   )
 }

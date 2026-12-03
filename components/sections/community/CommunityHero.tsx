@@ -12,14 +12,14 @@ export default function CommunityHero() {
 
           <div className="flex items-center gap-3">
             <div className="h-px w-8" style={{ background: "#C9A84C" }} />
-            <span className="text-xs font-semibold tracking-widest uppercase text-gold">Join ATFT</span>
+            <span className="text-xs font-semibold tracking-widest uppercase text-gold">Structured Cohort · Flexible Community</span>
             <div className="h-px w-8" style={{ background: "#C9A84C" }} />
           </div>
 
           <h1 className="font-display text-5xl lg:text-7xl font-bold leading-tight" style={{ color: "#F9F6F0" }}>
-            Two Ways to{" "}
+            WELCOME TO THE{" "}
             <span style={{ background: goldText, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Join ATFT
+              MINI DRIPPERS™
             </span>
           </h1>
 
@@ -30,17 +30,15 @@ export default function CommunityHero() {
           <div className="w-full rounded-2xl p-8 flex flex-col items-center gap-6" style={{ background: "rgba(201,168,76,0.08)", border: "1px solid rgba(201,168,76,0.3)" }}>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full" style={{ background: "#C9A84C" }} />
-              <p className="text-sm font-semibold tracking-wide uppercase" style={{ color: "#E8C96A" }}>Mini Drippers™ Cohort</p>
+              <p className="text-sm font-semibold tracking-wide uppercase" style={{ color: "#E8C96A" }}>Your Next Chapter Begins Here</p>
             </div>
-
-            <h2 className="font-display text-3xl font-bold text-brand-white sm:text-4xl">Your Next Chapter Begins Here</h2>
 
             <p className="text-base text-center leading-relaxed" style={{ color: "rgba(249,246,240,0.7)" }}>
               ATFT Academy is about more than making money. Mini Drippers™ helps students build trading knowledge while strengthening discipline, patience, confidence, accountability, and community through a six-month mentorship experience.
             </p>
 
             <div className="flex flex-col items-center gap-2">
-              <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(201,168,76,0.6)" }}>Next structured cohort begins</p>
+              <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(201,168,76,0.6)" }}>Next Mini Drippers™ cohort begins</p>
               <p className="font-display text-4xl font-bold" style={{ color: "#E8C96A" }}>January 4, 2027</p>
             </div>
 
@@ -50,23 +48,22 @@ export default function CommunityHero() {
               </a>
             </div>
 
+            <p className="text-xs" style={{ color: "rgba(249,246,240,0.4)" }}>
+              Choose the structured Mini Drippers™ cohort or join the separate, self-paced ATFT Community.
+            </p>
           </div>
 
-          <p className="mx-auto max-w-xl text-base leading-relaxed text-brand-white/75">
-            Prefer to learn at your own pace? <a className="font-semibold text-gold underline underline-offset-4" href="#enrollment">ATFT Community</a> is a separate, year-round membership. No Mini Drippers™ enrollment required.
-          </p>
-
-          <div className="grid grid-cols-3 gap-3 sm:gap-8 w-full max-w-lg pt-4" style={{ borderTop: "1px solid rgba(201,168,76,0.15)" }}>
+          <div className="grid grid-cols-3 gap-8 w-full max-w-lg pt-4" style={{ borderTop: "1px solid rgba(201,168,76,0.15)" }}>
             <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-xl font-bold sm:text-3xl" style={{ color: "#E8C96A" }}>6</span>
+              <span className="font-display text-3xl font-bold" style={{ color: "#E8C96A" }}>6</span>
               <span className="text-xs text-center" style={{ color: "rgba(249,246,240,0.5)" }}>Months</span>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-xl font-bold sm:text-3xl" style={{ color: "#E8C96A" }}>Jan–Jun</span>
+              <span className="font-display text-3xl font-bold" style={{ color: "#E8C96A" }}>Jan–Jun</span>
               <span className="text-xs text-center" style={{ color: "rgba(249,246,240,0.5)" }}>2027 Cohort</span>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-xl font-bold sm:text-3xl" style={{ color: "#E8C96A" }}>Year-round</span>
+              <span className="font-display text-3xl font-bold" style={{ color: "#E8C96A" }}>One</span>
               <span className="text-xs text-center" style={{ color: "rgba(249,246,240,0.5)" }}>ATFT Community</span>
             </div>
           </div>
