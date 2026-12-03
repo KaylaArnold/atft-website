@@ -5,7 +5,7 @@ import DailyDripEnrollment from "@/components/sections/community/DailyDripEnroll
 import DailyDripClosing from "@/components/sections/community/DailyDripClosing"
 
 export const metadata: Metadata = {
-  title: "ATFT Community & Mini Drippers™",
+  title: "Join ATFT",
   description: "Explore the January–June 2027 Mini Drippers™ cohort or join the ATFT Community with immediate, ongoing monthly access.",
 }
 
@@ -13,8 +13,8 @@ export default function CommunityPage() {
   return (
     <div className="pt-[72px]">
       <CommunityHero />
-      <CommunityBenefits />
       <DailyDripEnrollment />
+      <CommunityBenefits />
       <DailyDripClosing />
     </div>
   )

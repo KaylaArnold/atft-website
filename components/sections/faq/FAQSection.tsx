@@ -28,7 +28,7 @@ const FAQ_SECTIONS = [
     category: "Mini Drippers™",
     questions: [
       { q: "What is Mini Drippers™?", a: "Mini Drippers™ is ATFT Academy’s six-month trading education and mentorship experience. The January–June 2027 cohort combines practical trading education with discipline, accountability, community, journaling, review, and responsible risk management." },
-      { q: "I am an existing member. How do I access the community?", a: "If you are already an ATFT member, you can log back in directly through Mighty Networks. Visit the Mini Drippers™ page and use the 'Access the ATFT community' link near the bottom." },
+      { q: "I am an existing member. How do I access the community?", a: "If you are already an ATFT member, you can log back in directly through Mighty Networks. Visit the Join ATFT page and use the 'Access the ATFT community' link near the bottom." },
       { q: "When does the next cohort begin?", a: "The January–June 2027 Mini Drippers™ cohort begins January 4, 2027. See the enrollment page for the current offer and availability." },
       { q: "How much does Mini Drippers™ cost?", a: "The December offer is a separate $99 enrollment deposit plus six monthly tuition payments of $99 from January through June ($693 total). The offer ends December 31 at 11:59 PM ET." },
       { q: "What is the difference between Mini Drippers™ and ATFT Community?", a: "Mini Drippers™ is a structured six-month cohort with instruction, accountability, community, and defined milestones. ATFT Community is a flexible, self-paced membership available year-round for $299 per month, with immediate access and no graduation or cohort milestones. Community members may cancel anytime." },

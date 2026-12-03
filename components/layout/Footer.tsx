@@ -56,12 +56,12 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <p className="text-xs font-semibold tracking-widest uppercase text-gold">Mini Drippers™</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-gold">Join ATFT</p>
           <p className="text-sm leading-relaxed" style={{ color: "rgba(249,246,240,0.6)" }}>
-            Six months of trading education, mentorship, accountability, and community for the January–June 2027 cohort.
+            Choose the Mini Drippers™ mentorship or join the self-paced ATFT Community.
           </p>
           <Link href={SITE_CONFIG.dailyDripUrl} className="inline-block text-brand-black text-sm font-semibold px-5 py-3 rounded-md text-center hover:opacity-90 transition-all duration-200 mt-2" style={{ background: "linear-gradient(135deg, #C9A84C 0%, #E8C96A 40%, #C9A84C 100%)" }}>
-            Explore Mini Drippers™
+            Compare Options
           </Link>
           <p className="text-xs mt-2" style={{ color: "rgba(249,246,240,0.4)" }}>
             January–June 2027 cohort begins January 4. Compare structured cohort and flexible community options.

@@ -24,21 +24,17 @@ export default function DailyDripEnrollment() {
   const offerOpen = useMiniDrippersDecemberOffer()
 
   return (
-    <section id="enrollment" className="section-padding scroll-mt-20 bg-brand-dark">
+    <section id="enrollment" aria-label="Ways to join ATFT" className="scroll-mt-20 bg-brand-dark pb-16 sm:pb-24">
       <div className="mx-auto max-w-site px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">Two Ways to Join ATFT</p>
-          <h2 className="mt-4 font-display text-4xl font-bold text-brand-white lg:text-5xl">Choose the Experience That Fits You</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-brand-white/70">Choose the structured six-month Mini Drippers™ cohort or flexible, self-paced ATFT Community access.</p>
-        </div>
-
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           <article className="flex flex-col rounded-2xl border border-gold/65 bg-gold/10 p-7 lg:p-9">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <span className="text-sm font-semibold uppercase tracking-widest text-gold">Structured Six-Month Cohort</span>
               <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-black">{offerOpen ? "December Offer" : "January–June Cohort"}</span>
             </div>
-            <h3 className="font-display text-3xl font-bold text-brand-white">Mini Drippers™</h3>
+            <h2 className="font-display text-3xl font-bold text-brand-white">Mini Drippers™</h2>
+            <p className="mt-3 text-base leading-relaxed text-brand-white/75">A six-month trading mentorship with instruction, accountability, and milestones. The January–June cohort begins January 4, 2027.</p>
+            <a href="#mini-drippers" className="mt-3 self-start text-sm font-semibold text-gold underline underline-offset-4">See what the mentorship covers</a>
             {offerOpen ? <>
               <p className="mt-4 font-display text-5xl font-bold text-gold">$99<span className="text-xl">/mo</span></p>
               <p className="mt-3 text-sm leading-relaxed text-brand-white/65">$99 deposit today to hold your seat. The deposit is separate from tuition and does not count toward the six $99 payments, which begin January 1. Offer ends December 31 at 11:59 PM ET.</p>
@@ -54,7 +50,8 @@ export default function DailyDripEnrollment() {
               <span className="text-sm font-semibold uppercase tracking-widest text-gold">Flexible Self-Paced Membership</span>
               <span className="rounded-full bg-brand-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-white/70">Available Year-Round</span>
             </div>
-            <h3 className="font-display text-3xl font-bold text-brand-white">ATFT Community</h3>
+            <h2 className="font-display text-3xl font-bold text-brand-white">ATFT Community</h2>
+            <p className="mt-3 text-base leading-relaxed text-brand-white/75">A separate, self-paced membership you can join year-round. No Mini Drippers™ enrollment required.</p>
             <p className="mt-4 font-display text-5xl font-bold text-gold">$299<span className="text-xl">/mo</span></p>
             <p className="mt-3 text-sm leading-relaxed text-brand-white/65">Charged immediately for ongoing community access.</p>
             <ul className="my-7 flex flex-1 flex-col gap-3">

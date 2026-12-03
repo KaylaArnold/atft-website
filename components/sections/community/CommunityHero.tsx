@@ -1,74 +1,18 @@
-const gradientBg = "linear-gradient(135deg, #C9A84C 0%, #E8C96A 40%, #C9A84C 100%)"
 const goldText = "linear-gradient(135deg, #C9A84C 0%, #E8C96A 50%, #C9A84C 100%)"
 
 export default function CommunityHero() {
   return (
-    <section className="relative bg-brand-dark overflow-hidden" style={{ paddingTop: "8rem", paddingBottom: "6rem" }}>
-      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, #C9A84C, transparent)" }} />
-      <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 50% 50%, #C9A84C 0%, transparent 70%)" }} />
-
-      <div className="relative max-w-site mx-auto px-6">
-        <div className="flex flex-col items-center text-center gap-8 max-w-3xl mx-auto">
-
-          <div className="flex items-center gap-3">
-            <div className="h-px w-8" style={{ background: "#C9A84C" }} />
-            <span className="text-xs font-semibold tracking-widest uppercase text-gold">Structured Cohort · Flexible Community</span>
-            <div className="h-px w-8" style={{ background: "#C9A84C" }} />
-          </div>
-
-          <h1 className="font-display text-5xl lg:text-7xl font-bold leading-tight" style={{ color: "#F9F6F0" }}>
-            WELCOME TO THE{" "}
-            <span style={{ background: goldText, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              MINI DRIPPERS™
-            </span>
-          </h1>
-
-          <p className="text-lg leading-relaxed" style={{ color: "rgba(249,246,240,0.7)" }}>
-            Where Trading Education Meets Life Transformation.
-          </p>
-
-          <div className="w-full rounded-2xl p-8 flex flex-col items-center gap-6" style={{ background: "rgba(201,168,76,0.08)", border: "1px solid rgba(201,168,76,0.3)" }}>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full" style={{ background: "#C9A84C" }} />
-              <p className="text-sm font-semibold tracking-wide uppercase" style={{ color: "#E8C96A" }}>Your Next Chapter Begins Here</p>
-            </div>
-
-            <p className="text-base text-center leading-relaxed" style={{ color: "rgba(249,246,240,0.7)" }}>
-              ATFT Academy is about more than making money. Mini Drippers™ helps students build trading knowledge while strengthening discipline, patience, confidence, accountability, and community through a six-month mentorship experience.
-            </p>
-
-            <div className="flex flex-col items-center gap-2">
-              <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(201,168,76,0.6)" }}>Next structured cohort begins</p>
-              <p className="font-display text-4xl font-bold" style={{ color: "#E8C96A" }}>January 4, 2027</p>
-            </div>
-
-            <div className="flex items-center justify-center">
-              <a href="#enrollment" className="inline-flex items-center justify-center px-10 py-4 rounded-md text-sm font-semibold text-brand-black hover:opacity-90 transition-all duration-200" style={{ background: gradientBg }}>
-                View Enrollment Options
-              </a>
-            </div>
-
-            <p className="text-xs" style={{ color: "rgba(249,246,240,0.4)" }}>
-              Choose a structured six-month cohort or flexible self-paced community access
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-8 w-full max-w-lg pt-4" style={{ borderTop: "1px solid rgba(201,168,76,0.15)" }}>
-            <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-3xl font-bold" style={{ color: "#E8C96A" }}>6</span>
-              <span className="text-xs text-center" style={{ color: "rgba(249,246,240,0.5)" }}>Months</span>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-3xl font-bold" style={{ color: "#E8C96A" }}>Jan–Jun</span>
-              <span className="text-xs text-center" style={{ color: "rgba(249,246,240,0.5)" }}>2027 Cohort</span>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-3xl font-bold" style={{ color: "#E8C96A" }}>One</span>
-              <span className="text-xs text-center" style={{ color: "rgba(249,246,240,0.5)" }}>ATFT Community</span>
-            </div>
-          </div>
-
-        </div>
+    <section className="relative overflow-hidden bg-brand-dark pt-16 pb-8 text-center sm:pt-24 sm:pb-12">
+      <div className="pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" style={{ backgroundImage: "radial-gradient(circle at 50% 40%, #C9A84C, transparent 65%)" }} />
+      <div className="relative mx-auto max-w-3xl px-6">
+        <p className="text-sm font-semibold uppercase tracking-widest text-gold">Join ATFT</p>
+        <h1 className="mt-4 font-display text-5xl font-bold leading-tight text-brand-white lg:text-7xl">
+          Two Ways to{" "}
+          <span style={{ background: goldText, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Join ATFT</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-brand-white/75">
+          Want a structured six-month mentorship or the flexibility to learn on your own schedule? Mini Drippers™ and ATFT Community are separate options.
+        </p>
       </div>
     </section>
   )
