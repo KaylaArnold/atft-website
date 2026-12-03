@@ -96,7 +96,7 @@ export default function Navbar() {
               whitespace-nowrap
             "
           >
-            5% Daily Drip™ →
+            Join ATFT
           </Link>
         </div>
 
@@ -146,7 +146,7 @@ export default function Navbar() {
               hover:opacity-90 transition-all duration-200
             "
           >
-            5% Daily Drip™ →
+            Join ATFT
           </Link>
         </nav>
       </div>

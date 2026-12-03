@@ -19,7 +19,7 @@ export default function CommunityHero() {
           <h1 className="font-display text-5xl lg:text-7xl font-bold leading-tight" style={{ color: "#F9F6F0" }}>
             WELCOME TO THE{" "}
             <span style={{ background: goldText, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              5% DAILY DRIP™
+              MINI DRIPPERS™
             </span>
           </h1>
 
@@ -34,12 +34,12 @@ export default function CommunityHero() {
             </div>
 
             <p className="text-base text-center leading-relaxed" style={{ color: "rgba(249,246,240,0.7)" }}>
-              ATFT Academy is about more than making money. The 5% Daily Drip™ helps students build trading knowledge while strengthening discipline, patience, confidence, accountability, and community through a six-month mentorship experience.
+              ATFT Academy is about more than making money. Mini Drippers™ helps students build trading knowledge while strengthening discipline, patience, confidence, accountability, and community through a six-month mentorship experience.
             </p>
 
             <div className="flex flex-col items-center gap-2">
-              <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(201,168,76,0.6)" }}>Next structured cohort begins</p>
-              <p className="font-display text-4xl font-bold" style={{ color: "#E8C96A" }}>January 18, 2027</p>
+              <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(201,168,76,0.6)" }}>Next Mini Drippers™ cohort begins</p>
+              <p className="font-display text-4xl font-bold" style={{ color: "#E8C96A" }}>January 4, 2027</p>
             </div>
 
             <div className="flex items-center justify-center">
@@ -49,7 +49,7 @@ export default function CommunityHero() {
             </div>
 
             <p className="text-xs" style={{ color: "rgba(249,246,240,0.4)" }}>
-              Choose a structured six-month cohort or flexible self-paced community access
+              Choose the structured Mini Drippers™ cohort or join the separate, self-paced ATFT Community.
             </p>
           </div>
 

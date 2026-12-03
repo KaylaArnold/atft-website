@@ -335,7 +335,7 @@ export async function processDailyDripCheckout(
       billing_cycle_anchor: "phase_start",
       collection_method: "charge_automatically",
       default_payment_method: paymentMethod.id,
-      description: "5% Daily Drip™ January–June 2027 tuition",
+      description: "Mini Drippers™ January–June 2027 tuition",
     },
     phases: [
       {

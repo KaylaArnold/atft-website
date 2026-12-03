@@ -9,6 +9,16 @@ export const DAILY_DRIP_THANKSGIVING_FLASH_START = Math.floor(Date.parse("2026-1
 export const DAILY_DRIP_THANKSGIVING_FLASH_END_EXCLUSIVE = Math.floor(Date.parse("2026-11-28T00:00:00-05:00") / 1000)
 export const ATFT_COMMUNITY_ACCESS_START = DAILY_DRIP_THANKSGIVING_FLASH_END_EXCLUSIVE
 export const DAILY_DRIP_TUITION_START = Math.floor(Date.parse("2027-01-01T00:00:00-05:00") / 1000)
+export const MINI_DRIPPERS_DECEMBER_OFFER_START = Date.parse("2026-12-03T00:00:00-05:00") / 1000
+export const MINI_DRIPPERS_DECEMBER_OFFER_END = DAILY_DRIP_TUITION_START
+
+export function isMiniDrippersDecemberOfferOpen(timestamp: number) {
+  return timestamp >= MINI_DRIPPERS_DECEMBER_OFFER_START && timestamp < MINI_DRIPPERS_DECEMBER_OFFER_END
+}
+
+export function getPublicCohortCheckoutTier(requestedTier: string | null, timestamp: number): DailyDripTierId | null {
+  return requestedTier === "flash" && isMiniDrippersDecemberOfferOpen(timestamp) ? "flash" : null
+}
 
 export function isDailyDripFlashWindow(timestamp: number) {
   return timestamp >= DAILY_DRIP_FLASH_START && timestamp < DAILY_DRIP_FLASH_END_EXCLUSIVE
@@ -27,7 +37,7 @@ export function isDailyDripThanksgivingFlashWindow(timestamp: number) {
 }
 
 export function isDailyDripFlashCheckoutWindow(timestamp: number) {
-  return isDailyDripFlashWindow(timestamp) || isDailyDripThanksgivingFlashWindow(timestamp)
+  return isDailyDripFlashWindow(timestamp) || isDailyDripThanksgivingFlashWindow(timestamp) || isMiniDrippersDecemberOfferOpen(timestamp)
 }
 
 export function isAtftCommunityAccessOpen(timestamp: number) {

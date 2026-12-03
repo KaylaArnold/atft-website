@@ -22,9 +22,9 @@ const APPLICATION_URL = "https://forms.gle/Sd7nEo5uAWfVbCPT6"
 const PATHWAY_LEVELS: PathwayLevel[] = [
   {
     level: "Level 1",
-    title: "5% Daily Drip™",
+    title: "Mini Drippers™",
     action: "Learn It",
-    summary: "The structured six-month ATFT Academy mentorship where Drippers learn the foundation of the ATFT trading system and how to responsibly grow from their first $100. The January–June 2027 cohort begins January 18.",
+    summary: "The structured six-month ATFT Academy mentorship where Drippers learn the foundation of the ATFT trading system and how to responsibly grow from their first $100. The January–June 2027 cohort begins January 4.",
     topics: [
       "Trading discipline and risk management",
       "Chart reading and structured execution",
