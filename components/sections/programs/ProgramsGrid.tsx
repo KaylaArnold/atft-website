@@ -60,7 +60,7 @@ const PROGRAM_SECTIONS: ProgramSection[] = [
         description: "Your first step into trading. Learn the fundamentals of options trading in a simple, structured environment, including charts, terminology, and risk management.",
         details: "A solid foundation before advanced strategies",
         highlight: "Perfect for brand-new traders",
-        price: 199,
+        price: 299,
         originalPrice: 499,
         saleLabel: "End-of-Year Sale",
         bookingUrl: "https://httpsarlettathefriendlytraderasme.as.me/?appointmentType=88264742",
