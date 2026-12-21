@@ -69,7 +69,7 @@ export default function PrivacyPage() {
 
             <div className="flex flex-col gap-3">
               <h2 className="font-display text-2xl font-bold text-brand-black">9. Children's Privacy</h2>
-              <p>Our services are intended for individuals who are at least 18 years old. We do not knowingly collect personal information from children under the age of 13. If we learn that personal information from a child has been collected unintentionally, we will take reasonable steps to delete it.</p>
+              <p>ATFT’s general services are intended for adults. For youth offerings such as The Junior Dripper Society, parents or legal guardians submit information on behalf of their children. For the JDS priority list, we ask for the adult’s contact information, the number of interested children, their age groups, and the adult’s preferences and email consent. We do not ask for children’s names, dates of birth, or direct contact information on the priority list. We do not knowingly collect personal information directly from children under 13. If we learn that personal information from a child was collected unintentionally, we will take reasonable steps to delete it.</p>
             </div>
 
             <div className="flex flex-col gap-3">
