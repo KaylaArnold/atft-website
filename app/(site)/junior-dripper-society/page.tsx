@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import JdsPriorityForm from "@/components/sections/jds/JdsPriorityForm"
 import { JDS_PATH, JDS_TAGLINE, JDS_TITLE } from "@/lib/jds"
 
@@ -46,12 +47,17 @@ export default function JdsPage() {
             <p className="max-w-lg text-lg leading-relaxed">What if your child learned at 10 what you&apos;re just now learning at 40?</p>
             <PriorityLink />
           </div>
-          <div className="relative flex aspect-[5/3] max-h-80 w-full min-w-0 items-center justify-center overflow-hidden rounded-[2rem] border border-gold/50 bg-[radial-gradient(ellipse_at_center,#2b4938,#10251d)] lg:aspect-square" aria-hidden="true">
-            <svg viewBox="0 0 300 240" className="absolute inset-0 h-full w-full fill-none stroke-gold-light/40" strokeWidth="1" preserveAspectRatio="xMidYMid meet">
-              <circle cx="150" cy="120" r="94" /><circle cx="150" cy="120" r="79" /><path d="M150 13v18m0 178v18M43 120h18m178 0h18M78 48l12 12m120 120 12 12M78 192l12-12M210 60l12-12" />
-              <path d="m150 40 80 80-80 80-80-80z" />
-            </svg>
-            <p className="relative rounded-xl bg-[#142d22] px-3 py-1 font-display text-5xl tracking-widest text-gold-light sm:text-6xl">JDS</p>
+          <div className="mx-auto w-full max-w-xs rounded-[2rem] border border-gold/60 bg-gold-tint p-3 sm:max-w-sm sm:p-4 lg:mx-0 lg:justify-self-end">
+            <Image
+              src="/images/jds-crest.webp"
+              alt="Junior Dripper Society crest"
+              width={1254}
+              height={1254}
+              sizes="(max-width: 639px) min(100vw - 4rem, 18rem), 22rem"
+              fetchPriority="high"
+              loading="eager"
+              className="h-auto w-full"
+            />
           </div>
         </div>
       </section>
