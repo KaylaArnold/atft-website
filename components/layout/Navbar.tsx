@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import { JDS_PATH } from '@/lib/jds'
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -56,8 +57,34 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-8" aria-label="Main navigation">
+          {NAV_LINKS.map((link) => link.href === '/programs' ? (
+            <div key={link.href} className="relative flex items-center gap-1">
+              <Link href={link.href} className={cn('text-sm font-medium hover:text-brand-black', pathname === link.href || pathname === JDS_PATH ? 'text-gold-dark' : 'text-brand-brown')}>
+                {link.label}
+              </Link>
+              <details className="relative" onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+              }} onKeyDown={(event) => {
+                if (event.key === 'Escape' && event.currentTarget.open) {
+                  event.currentTarget.open = false
+                  event.currentTarget.querySelector('summary')?.focus()
+                }
+              }}>
+                <summary className="flex size-7 cursor-pointer list-none items-center justify-center rounded text-brand-brown hover:bg-gold/15 [&::-webkit-details-marker]:hidden" aria-label="More ATFT programs">
+                  <span className="size-2 -translate-y-0.5 rotate-45 border-r border-b" aria-hidden="true" />
+                </summary>
+                <div className="absolute top-full -left-19 w-60 rounded-lg border border-gold/30 bg-brand-white p-2 shadow-lg">
+                  <Link href={JDS_PATH} onClick={(event) => {
+                    const menu = event.currentTarget.closest('details')
+                    if (menu) menu.open = false
+                  }} aria-current={pathname === JDS_PATH ? 'page' : undefined} className="block rounded-md px-3 py-2 text-sm font-semibold text-brand-black hover:bg-gold-tint">
+                    Junior Dripper Society
+                  </Link>
+                </div>
+              </details>
+            </div>
+          ) : (
             <Link
               key={link.href}
               href={link.href}
@@ -115,12 +142,22 @@ export default function Navbar() {
       <div
         className={cn(
           'lg:hidden absolute top-full left-0 right-0 bg-brand-white border-b border-gold/10',
-          'transition-all duration-300 overflow-hidden',
-          isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+          'transition-all duration-300',
+          isMobileMenuOpen ? 'max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto opacity-100' : 'max-h-0 overflow-hidden opacity-0'
         )}
+        inert={!isMobileMenuOpen}
       >
         <nav className="max-w-site mx-auto px-6 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map((link) => link.href === '/programs' ? (
+            <div key={link.href} className="grid border-b border-gold/10">
+              <Link href={link.href} className={cn('py-3 text-sm font-medium', pathname === link.href ? 'text-gold-dark' : 'text-brand-brown')}>
+                {link.label}
+              </Link>
+              <Link href={JDS_PATH} onClick={() => setIsMobileMenuOpen(false)} aria-current={pathname === JDS_PATH ? 'page' : undefined} className="pb-3 pl-4 pt-1 text-sm font-semibold text-gold-dark">
+                Junior Dripper Society
+              </Link>
+            </div>
+          ) : (
             <Link
               key={link.href}
               href={link.href}
