@@ -18,7 +18,7 @@ const FAQ_SECTIONS = [
     questions: [
       { q: "Do I need trading experience to join a class?", a: "Not at all. First Drip is designed specifically for complete beginners. If you have some experience but need realignment, Weekend Warrior or a Coaching Call may be a better fit. We have options for every level." },
       { q: "Are classes live or pre-recorded?", a: "All of our classes are live sessions — either in-person in Midtown Atlanta or via Zoom. Some community membership sessions are recorded and added to the replay library for members who cannot attend live." },
-      { q: "How do I book a class?", a: "Visit our Programs page and click the Book This Class button on any program. You will be taken directly to our Acuity scheduling page where you can select your date and complete your booking." },
+      { q: "How do I book a class?", a: "Visit our Classes page and click the Book This Class button on any program. You will be taken directly to our Acuity scheduling page where you can select your date and complete your booking." },
       { q: "Are all sales final?", a: "Yes. All purchases are final. No refunds, credits, or rescheduling will be provided for any reason. If a class is canceled by our team, you will be rescheduled at no additional charge. Please review our full Terms and Conditions before purchasing." },
       { q: "Can I share my class access with someone else?", a: "No. Each booking is for one individual participant only. Class content, recordings, access links, and materials may not be shared, distributed, or reproduced in any form." },
       { q: "What do I need to attend a Zoom class?", a: "You need a reliable internet connection, a functioning device, and the Zoom app installed. It is your responsibility to ensure you have the correct Zoom link and working access before the session begins." },
@@ -33,7 +33,7 @@ const FAQ_SECTIONS = [
       { q: "How much does Mini Drippers™ cost?", a: "The December offer is a separate $99 enrollment deposit plus six monthly tuition payments of $99 from January through June ($693 total). The offer ends December 31 at 11:59 PM ET." },
       { q: "What is the difference between Mini Drippers™ and ATFT Community?", a: "Mini Drippers™ is a structured six-month cohort with instruction, accountability, community, and defined milestones. ATFT Community is a flexible, self-paced membership available year-round for $299 per month, with immediate access and no graduation or cohort milestones. Community members may cancel anytime." },
       { q: "How do I access the community after joining?", a: "After signing up you will receive an invitation to join our Mighty Networks community where everything lives — sessions, replays, discussions, and resources." },
-      { q: "Is Mini Drippers™ the same as the standalone classes?", a: "No. Mini Drippers™ is a structured six-month mentorship experience. The classes listed on the Programs page are standalone educational programs. Many students participate in both." },
+      { q: "Is Mini Drippers™ the same as the standalone classes?", a: "No. Mini Drippers™ is a structured six-month mentorship experience. The classes listed on the Classes page are standalone educational programs. Many students participate in both." },
     ],
   },
   {

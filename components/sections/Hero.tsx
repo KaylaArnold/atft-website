@@ -36,7 +36,7 @@ export default function Hero() {
               Explore Mini Drippers™
             </Link>
             <Link href="/programs" className="inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-semibold transition-all duration-200" style={{ color: "#F9F6F0", border: "1px solid rgba(201,168,76,0.4)" }}>
-              Explore Programs
+              Explore Classes
             </Link>
           </motion.div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="text-xs" style={{ color: "rgba(249,246,240,0.35)" }}>

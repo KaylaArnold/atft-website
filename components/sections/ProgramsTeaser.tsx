@@ -20,7 +20,7 @@ export default function ProgramsTeaser() {
               <span className="text-xs font-semibold tracking-widest uppercase text-gold">Trading Education</span>
             </div>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-brand-black leading-tight">
-              Find your program. Start your drip.
+              Find your class. Start your drip.
             </h2>
           </div>
           <p className="text-base text-brand-brown max-w-sm leading-relaxed">
@@ -45,7 +45,7 @@ export default function ProgramsTeaser() {
         </div>
         <div className="text-center">
           <Link href="/programs" className="inline-flex items-center justify-center px-8 py-4 rounded-md text-sm font-semibold text-brand-black hover:opacity-90 transition-all duration-200" style={{ background: gradientBg }}>
-            View all programs
+            View all classes
           </Link>
         </div>
       </div>
