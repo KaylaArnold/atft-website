@@ -21,7 +21,7 @@ export default function SchedulePage() {
             </div>
             <h1 className="font-display text-5xl lg:text-7xl font-bold" style={{ color: "#F9F6F0" }}>ATFT Schedule</h1>
             <p className="text-lg leading-relaxed" style={{ color: "rgba(249,246,240,0.7)" }}>
-              Browse upcoming classes, Dripper community events, and office closures. Choose a class to learn more on the Programs page.
+              Browse upcoming classes, Dripper community events, and office closures. Choose a class to learn more on the Classes page.
             </p>
           </div>
         </div>

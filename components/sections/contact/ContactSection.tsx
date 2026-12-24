@@ -83,9 +83,9 @@ export default function ContactSection() {
 
               <div className="p-6 rounded-2xl" style={{ background: "#FBF6EC", border: "1px solid rgba(201,168,76,0.15)" }}>
                 <p className="text-sm font-semibold text-brand-black mb-1">Looking to book a class?</p>
-                <p className="text-sm text-brand-brown mb-4">Head to our Programs page to browse all available classes and book directly.</p>
+                <p className="text-sm text-brand-brown mb-4">Head to our Classes page to browse all available classes and book directly.</p>
                 <a href="/programs" className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-dark transition-colors duration-200">
-                  Browse Programs &rarr;
+                  Browse Classes &rarr;
                 </a>
               </div>
             </div>

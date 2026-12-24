@@ -30,7 +30,7 @@ type ProgramSection = {
 
 const PROGRAM_SECTIONS: ProgramSection[] = [
   {
-    title: "Additional Programs & Specialized Training",
+    title: "Additional Classes & Specialized Training",
     eyebrow: "Build Your Skills",
     description: "Choose focused education and coaching to strengthen specific parts of your trading journey.",
     programs: [

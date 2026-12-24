@@ -71,7 +71,7 @@ export default function Navbar() {
                   event.currentTarget.querySelector('summary')?.focus()
                 }
               }}>
-                <summary className="flex size-7 cursor-pointer list-none items-center justify-center rounded text-brand-brown hover:bg-gold/15 [&::-webkit-details-marker]:hidden" aria-label="More ATFT programs">
+                <summary className="flex size-7 cursor-pointer list-none items-center justify-center rounded text-brand-brown hover:bg-gold/15 [&::-webkit-details-marker]:hidden" aria-label="More ATFT classes">
                   <span className="size-2 -translate-y-0.5 rotate-45 border-r border-b" aria-hidden="true" />
                 </summary>
                 <div className="absolute top-full -left-19 w-60 rounded-lg border border-gold/30 bg-brand-white p-2 shadow-lg">
