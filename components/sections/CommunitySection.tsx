@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useMiniDrippersDecemberOffer } from "@/lib/use-mini-drippers-december-offer"
+import { useMiniDrippersCheckoutTier } from "@/lib/use-mini-drippers-december-offer"
+import { MINI_DRIPPERS_MONTHLY_TUITION } from "@/lib/daily-drip-schedule"
 
 const BENEFITS = [
   "Six-month mentorship experience",
@@ -16,7 +17,7 @@ const gradientBg = "linear-gradient(135deg, #C9A84C 0%, #E8C96A 40%, #C9A84C 100
 const goldTextGradient = "linear-gradient(135deg, #C9A84C 0%, #E8C96A 50%, #C9A84C 100%)"
 
 export default function CommunitySection() {
-  const offerOpen = useMiniDrippersDecemberOffer()
+  const tier = useMiniDrippersCheckoutTier()
 
   return (
     <section className="section-padding bg-brand-dark relative overflow-hidden">
@@ -49,10 +50,10 @@ export default function CommunitySection() {
           <div className="flex justify-center lg:justify-end">
             <div className="w-full max-w-sm rounded-2xl p-8 flex flex-col gap-6" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(201,168,76,0.25)" }}>
               <div className="flex flex-col gap-2">
-                <p className="text-xs font-semibold tracking-widest uppercase text-gold">{offerOpen ? "December Enrollment Offer" : "ATFT Enrollment Options"}</p>
-                {offerOpen && <>
+                <p className="text-xs font-semibold tracking-widest uppercase text-gold">{tier === "flash" ? "December Enrollment Offer" : tier === "early" ? "Mini Drippers™ Enrollment" : "ATFT Enrollment Options"}</p>
+                {tier && <>
                   <p className="font-display text-4xl font-bold text-gold">$99 Deposit</p>
-                  <p className="text-sm text-brand-white/70">Then $99/month for six months, starting January 1. Offer ends December 31 at 11:59 PM ET.</p>
+                  <p className="text-sm text-brand-white/70">Then ${MINI_DRIPPERS_MONTHLY_TUITION[tier]}/month for six months, starting January 1. {tier === "flash" ? "Offer ends December 26 at 11:59 PM ET." : "Enrollment closes December 31 at 11:59 PM ET."}</p>
                 </>}
               </div>
               <p className="text-sm text-brand-white/75">The structured Mini Drippers™ cohort starts January 4. Prefer to learn at your own pace? ATFT Community is available year-round for $299/month.</p>

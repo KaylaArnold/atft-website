@@ -1,15 +1,16 @@
 "use client"
 
 import { SITE_CONFIG } from "@/lib/constants"
-import { useMiniDrippersDecemberOffer } from "@/lib/use-mini-drippers-december-offer"
+import { useMiniDrippersCheckoutTier } from "@/lib/use-mini-drippers-december-offer"
+import { MINI_DRIPPERS_ENROLLMENT_DEPOSIT, MINI_DRIPPERS_MONTHLY_TUITION, MINI_DRIPPERS_TUITION_MONTHS } from "@/lib/daily-drip-schedule"
 
-const cohortDetails = [
+const cohortDetails = (monthly: number) => [
   "Structured six-month trading education and mentorship",
   "January–June 2027 cohort begins January 4, 2027",
   "$99 enrollment deposit holds your seat",
-  "Six monthly tuition payments of $99 begin January 1",
+  `Six monthly tuition payments of $${monthly} begin January 1`,
   "Accountability, instruction, community, and milestones",
-  "Total deposit plus tuition: $693",
+  `Total deposit plus tuition: $${(MINI_DRIPPERS_ENROLLMENT_DEPOSIT + MINI_DRIPPERS_TUITION_MONTHS * monthly).toLocaleString("en-US")}`,
 ]
 
 const communityDetails = [
@@ -21,7 +22,8 @@ const communityDetails = [
 ]
 
 export default function DailyDripEnrollment() {
-  const offerOpen = useMiniDrippersDecemberOffer()
+  const tier = useMiniDrippersCheckoutTier()
+  const monthly = tier ? MINI_DRIPPERS_MONTHLY_TUITION[tier] : null
 
   return (
     <section id="enrollment" className="section-padding scroll-mt-20 bg-brand-dark">
@@ -36,17 +38,17 @@ export default function DailyDripEnrollment() {
           <article className="flex flex-col rounded-2xl border border-gold/65 bg-gold/10 p-7 lg:p-9">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <span className="text-sm font-semibold uppercase tracking-widest text-gold">Structured Six-Month Cohort</span>
-              <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-black">{offerOpen ? "December Offer" : "January–June Cohort"}</span>
+              <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-black">{tier === "flash" ? "December Offer" : "January–June Cohort"}</span>
             </div>
             <h3 className="font-display text-3xl font-bold text-brand-white">Mini Drippers™</h3>
-            {offerOpen ? <>
-              <p className="mt-4 font-display text-5xl font-bold text-gold">$99<span className="text-xl">/mo</span></p>
-              <p className="mt-3 text-sm leading-relaxed text-brand-white/65">$99 deposit today to hold your seat. The deposit is separate from tuition and does not count toward the six $99 payments, which begin January 1. Offer ends December 31 at 11:59 PM ET.</p>
+            {tier && monthly !== null ? <>
+              <p className="mt-4 font-display text-5xl font-bold text-gold">${monthly}<span className="text-xl">/mo</span></p>
+              <p className="mt-3 text-sm leading-relaxed text-brand-white/65">$99 deposit today to hold your seat. The deposit is separate from tuition and does not count toward the six ${monthly} payments, which begin January 1. {tier === "flash" ? "Offer ends December 26 at 11:59 PM ET." : "Enrollment closes December 31 at 11:59 PM ET."}</p>
               <ul className="my-7 flex flex-1 flex-col gap-3">
-                {cohortDetails.map((detail) => <li key={detail} className="flex items-start gap-3 text-sm leading-relaxed text-brand-white/75"><span className="text-gold" aria-hidden="true">✓</span><span>{detail}</span></li>)}
+                {cohortDetails(monthly).map((detail) => <li key={detail} className="flex items-start gap-3 text-sm leading-relaxed text-brand-white/75"><span className="text-gold" aria-hidden="true">✓</span><span>{detail}</span></li>)}
               </ul>
-              <a href="/api/daily-drip-enrollment?tier=flash&source=december-enrollment" className="inline-flex min-h-12 items-center justify-center rounded-md bg-gold-gradient px-6 py-3 text-center text-sm font-bold text-brand-black transition-opacity hover:opacity-90">HOLD MY SEAT FOR $99</a>
-            </> : <p className="mt-4 text-sm leading-relaxed text-brand-white/70">{offerOpen === null ? "Checking enrollment availability…" : "The December offer has ended."}</p>}
+              <a href={`/api/daily-drip-enrollment?tier=${tier}&source=december-enrollment`} className="inline-flex min-h-12 items-center justify-center rounded-md bg-gold-gradient px-6 py-3 text-center text-sm font-bold text-brand-black transition-opacity hover:opacity-90">HOLD MY SEAT FOR $99</a>
+            </> : <p className="mt-4 text-sm leading-relaxed text-brand-white/70">{tier === undefined ? "Checking enrollment availability…" : "Mini Drippers™ enrollment is not open right now."}</p>}
           </article>
 
           <article className="flex flex-col rounded-2xl border border-brand-white/15 bg-brand-white/5 p-7 lg:p-9">

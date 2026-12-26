@@ -11,6 +11,9 @@ import {
   DAILY_DRIP_TUITION_START,
   MINI_DRIPPERS_DECEMBER_OFFER_END,
   MINI_DRIPPERS_DECEMBER_OFFER_START,
+  MINI_DRIPPERS_299_ENROLLMENT_START,
+  MINI_DRIPPERS_299_ENROLLMENT_END,
+  getActiveMiniDrippersCheckoutTier,
   getPublicCohortCheckoutTier,
   getCurrentDailyDripTier,
   isAtftCommunityAccessOpen,
@@ -68,9 +71,9 @@ test("legacy $299 webhook continues to recognize payments already made on the ol
   assert.equal(isDailyDripEarlyCheckoutWindow(DAILY_DRIP_EARLY_END_EXCLUSIVE), false)
 })
 
-test("December only exposes the $99 cohort checkout and closes at midnight Eastern", () => {
+test("December $99 cohort checkout closes at midnight Eastern on December 27", () => {
   const start = Date.parse("2026-12-03T05:00:00Z") / 1000
-  const end = Date.parse("2027-01-01T05:00:00Z") / 1000
+  const end = Date.parse("2026-12-27T05:00:00Z") / 1000
   assert.equal(MINI_DRIPPERS_DECEMBER_OFFER_START, start)
   assert.equal(MINI_DRIPPERS_DECEMBER_OFFER_END, end)
   assert.equal(getPublicCohortCheckoutTier("flash", start - 1), null)
@@ -84,6 +87,25 @@ test("December only exposes the $99 cohort checkout and closes at midnight Easte
   assert.equal(isDailyDripFlashCheckoutWindow(start), true)
   assert.equal(isDailyDripFlashCheckoutWindow(end - 1), true)
   assert.equal(isDailyDripFlashCheckoutWindow(end), false)
+})
+
+test("$299 cohort checkout opens at 12:01 a.m. ET with neither tier open in between", () => {
+  const start = Date.parse("2026-12-27T05:01:00Z") / 1000
+  const end = Date.parse("2027-01-01T05:00:00Z") / 1000
+  assert.equal(MINI_DRIPPERS_299_ENROLLMENT_START, start)
+  assert.equal(MINI_DRIPPERS_299_ENROLLMENT_END, end)
+  for (const timestamp of [MINI_DRIPPERS_DECEMBER_OFFER_END, start - 0.001]) {
+    assert.equal(getActiveMiniDrippersCheckoutTier(timestamp), null)
+    assert.equal(getPublicCohortCheckoutTier("flash", timestamp), null)
+    assert.equal(getPublicCohortCheckoutTier("early", timestamp), null)
+  }
+  assert.equal(getActiveMiniDrippersCheckoutTier(start), "early")
+  assert.equal(getPublicCohortCheckoutTier("flash", start), null)
+  assert.equal(getPublicCohortCheckoutTier("early", start), "early")
+  assert.equal(getPublicCohortCheckoutTier("early", end - 0.001), "early")
+  assert.equal(getPublicCohortCheckoutTier("early", end), null)
+  assert.equal(getPublicCohortCheckoutTier("standard", start), null)
+  assert.equal(isDailyDripEarlyCheckoutWindow(start), true)
 })
 
 test("public enrollment phase switches at the same boundaries", () => {

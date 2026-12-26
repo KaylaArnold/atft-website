@@ -5,6 +5,7 @@ import {
   DAILY_DRIP_TUITION_START,
   isDailyDripEarlyCheckoutWindow,
   isDailyDripFlashCheckoutWindow,
+  isMiniDrippers299CheckoutWindow,
 } from "@/lib/daily-drip-schedule"
 
 export const DAILY_DRIP_COHORT = "2027_january_june"
@@ -26,7 +27,7 @@ const META = {
   failure: "atft_schedule_failure",
 } as const
 
-export type DailyDripPromotionalTierId = "flash" | "early"
+export type DailyDripPromotionalTierId = "flash" | "early" | "late"
 
 export type DailyDripTierConfig = {
   id: DailyDripPromotionalTierId
@@ -101,8 +102,8 @@ export function getDailyDripConfig(): DailyDripConfig {
 
   const earlyPaymentLinkId = optionalStripeId("STRIPE_DAILY_DRIP_EARLY_PAYMENT_LINK_ID", "plink_")
   const earlyTuitionPriceId = optionalStripeId("STRIPE_DAILY_DRIP_EARLY_TUITION_PRICE_ID", "price_")
-  if (Boolean(earlyPaymentLinkId) !== Boolean(earlyTuitionPriceId)) {
-    throw new Error("STRIPE_DAILY_DRIP_EARLY_PAYMENT_LINK_ID and STRIPE_DAILY_DRIP_EARLY_TUITION_PRICE_ID must be configured together")
+  if (earlyPaymentLinkId && !earlyTuitionPriceId) {
+    throw new Error("STRIPE_DAILY_DRIP_EARLY_PAYMENT_LINK_ID requires STRIPE_DAILY_DRIP_EARLY_TUITION_PRICE_ID")
   }
   if (earlyPaymentLinkId && earlyTuitionPriceId) {
     tiers.push({
@@ -114,6 +115,24 @@ export function getDailyDripConfig(): DailyDripConfig {
       metadataTier: "early_enrollment_299",
       isEnrollmentWindow: isDailyDripEarlyCheckoutWindow,
       windowDescription: "approved Eastern Time early-enrollment deposit window",
+    })
+  }
+
+  const latePaymentLinkId = process.env.STRIPE_DAILY_DRIP_LATE_PAYMENT_LINK_ID?.trim()
+  const lateEnrollmentFeePriceId = process.env.STRIPE_DAILY_DRIP_LATE_ENROLLMENT_FEE_PRICE_ID?.trim()
+  const lateTuitionPriceId = process.env.STRIPE_DAILY_DRIP_LATE_TUITION_PRICE_ID?.trim()
+  if (latePaymentLinkId?.startsWith("plink_") && lateEnrollmentFeePriceId?.startsWith("price_")
+    && lateTuitionPriceId?.startsWith("price_") && lateTuitionPriceId !== lateEnrollmentFeePriceId
+    && !tiers.some((tier) => tier.paymentLinkId === latePaymentLinkId)) {
+    tiers.push({
+      id: "late",
+      paymentLinkId: latePaymentLinkId,
+      enrollmentFeePriceId: lateEnrollmentFeePriceId,
+      tuitionPriceId: lateTuitionPriceId,
+      tuitionAmount: 29_900,
+      metadataTier: "late_enrollment_299",
+      isEnrollmentWindow: isMiniDrippers299CheckoutWindow,
+      windowDescription: "December 27 at 12:01 a.m. through December 31 Eastern Time $299 enrollment window",
     })
   }
 
@@ -200,8 +219,15 @@ async function validateEnrollmentLineItem(stripe: Stripe, session: Stripe.Checko
   }
 }
 
-async function validatePaymentLink(stripe: Stripe, config: DailyDripConfig, tier: DailyDripTierConfig) {
-  const paymentLink = await stripe.paymentLinks.retrieve(tier.paymentLinkId)
+export async function verifyDailyDripLateCheckout(stripe: Stripe, config: DailyDripConfig, url: string) {
+  const tier = config.tiers.find((candidate) => candidate.id === "late")
+  if (!tier) throw new Error("Late enrollment link or billing Prices are not configured")
+  const [paymentLink, lineItems] = await Promise.all([
+    stripe.paymentLinks.retrieve(tier.paymentLinkId),
+    stripe.paymentLinks.listLineItems(tier.paymentLinkId, { limit: 2 }),
+    validatePrices(stripe, tier),
+  ])
+  if (paymentLink.url !== url) throw new Error("Late enrollment URL does not match the configured Payment Link ID")
   if (!paymentLink.active) throw new Error("Payment Link is inactive")
   if (paymentLink.livemode !== config.expectedLivemode) throw new Error("Payment Link livemode does not match the webhook environment")
   if (paymentLink.customer_creation !== "always") throw new Error("Payment Link must always create a Customer")
@@ -209,6 +235,12 @@ async function validatePaymentLink(stripe: Stripe, config: DailyDripConfig, tier
     throw new Error("Payment Link must save the payment method with off_session future usage")
   }
   if (paymentLink.automatic_tax.enabled) throw new Error("Payment Link automatic tax must be disabled so the enrollment total remains $99")
+  if (paymentLink.allow_promotion_codes || paymentLink.subscription_data) {
+    throw new Error("Late enrollment Payment Link must be deposit-only with no promotion codes")
+  }
+  if (lineItems.has_more || lineItems.data.length !== 1 || lineItems.data[0].price?.id !== tier.enrollmentFeePriceId || lineItems.data[0].quantity !== 1) {
+    throw new Error("Late enrollment Payment Link must contain exactly one configured $99 deposit")
+  }
 }
 
 async function retrieveReusablePaymentMethod(stripe: Stripe, session: Stripe.Checkout.Session, customerId: string) {
@@ -303,7 +335,6 @@ export async function processDailyDripCheckout(
   }
 
   await Promise.all([
-    validatePaymentLink(stripe, config, tier),
     validatePrices(stripe, tier),
     validateEnrollmentLineItem(stripe, session, tier),
   ])
