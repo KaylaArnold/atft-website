@@ -40,6 +40,8 @@ export async function POST(request: NextRequest) {
   }
 
   const incomingSession = event.data.object as Stripe.Checkout.Session
+  // A legacy deposit link can be repurposed; never handle its subscription checkouts as cohort deposits.
+  if (incomingSession.mode !== "payment") return NextResponse.json({ received: true, ignored: true })
   const tier = getTierForPaymentLink(config, getPaymentLinkId(incomingSession))
   if (!tier) {
     return NextResponse.json({ received: true, ignored: true })

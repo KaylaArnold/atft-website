@@ -1,15 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { isMiniDrippersDecemberOfferOpen } from "@/lib/daily-drip-schedule"
+import { getActiveMiniDrippersCheckoutTier, type MiniDrippersPublicCheckoutTier } from "@/lib/daily-drip-schedule"
 
-export function useMiniDrippersDecemberOffer() {
-  const [open, setOpen] = useState<boolean | null>(null)
+export function useMiniDrippersCheckoutTier() {
+  const [tier, setTier] = useState<MiniDrippersPublicCheckoutTier | null>()
   useEffect(() => {
-    const update = () => setOpen(isMiniDrippersDecemberOfferOpen(Date.now() / 1000))
+    const update = () => setTier(getActiveMiniDrippersCheckoutTier(Date.now() / 1000))
     update()
     const interval = window.setInterval(update, 1000)
     return () => window.clearInterval(interval)
   }, [])
-  return open
+  return tier
 }

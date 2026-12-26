@@ -2,9 +2,9 @@
 
 ## December 2026 cutover
 
-The public site only routes the $99 deposit / $99 monthly offer from December 3 through December 31, 2026 Eastern Time. It reuses the configured flash link and $99 monthly Price. Before publishing, verify in live Stripe that the flash link is active, takes the correct one-time $99 deposit, saves the payment method for off-session use, and clearly authorizes six $99 tuition payments. Verify the webhook maps that exact link ID to the $99 monthly Price. Stripe product names and checkout copy are managed separately from the website.
+The public site routes the $99 deposit / $99 monthly offer until midnight ET at the start of December 27, 2026. From 12:01 a.m. ET on December 27 until midnight ET at the start of January 1, 2027, it routes new enrollments to the $99 deposit / $299 monthly offer. Both website checkouts are closed during the one-minute switchover.
 
-At cutover, deactivate the old $99 deposit / $299 monthly Payment Link so previously shared direct URLs cannot take new payments. Keep the legacy webhook IDs and prices configured for previously paid checkouts and retries; do not modify existing subscription schedules. At midnight Eastern on January 1, deactivate the $99/$99 Payment Link in Stripe too. The website cutoff alone cannot deactivate direct Stripe links.
+The new $299 offer uses its own deposit Price, tuition Price, and Payment Link. Configure the four LATE environment variables below; do not change the historical EARLY or FLASH settings. The website checks the active link's URL, deposit line item, customer creation, off-session setting, and prices before redirecting. This does not verify the customer-facing authorization copy: confirm manually that it clearly authorizes six $299 payments. At the cutover, deactivate the $99/$99 Stripe link at midnight ET and activate the verified $99/$299 link at 12:01 a.m. ET if it is inactive. At the final cutoff, deactivate the $99/$299 link as well. Website routing alone does not deactivate already-shared direct Stripe links. Keep the old link IDs and Prices configured for prior payments and retries. Do not modify existing subscription schedules. Reconcile any deposits paid around the cutoff that do not have a tuition schedule.
 
 The cohort begins January 4, 2027; the first scheduled tuition payment remains January 1. For Vercel Production, the approved destination for `STRIPE_DAILY_DRIP_FLASH_PAYMENT_LINK_URL` is `https://buy.stripe.com/8x25kD3VVgc59KWcEab3q0s`. Continue to use test links in sandbox and Preview when testing payments.
 
@@ -32,11 +32,15 @@ Never commit real secret values to the repository.
 - `STRIPE_DAILY_DRIP_EARLY_PAYMENT_LINK_ID` — required when Tier 2 webhook processing is enabled
 - `STRIPE_DAILY_DRIP_ENROLLMENT_FEE_PRICE_ID`
 - `STRIPE_DAILY_DRIP_TUITION_PRICE_ID`
-- `STRIPE_DAILY_DRIP_EARLY_TUITION_PRICE_ID` — recurring $299 monthly Price for Tier 2
+- `STRIPE_DAILY_DRIP_EARLY_TUITION_PRICE_ID` — recurring $299 monthly Price for historical early enrollment
 - `STRIPE_DAILY_DRIP_LIVEMODE` — use `false` in the sandbox and `true` in production
 - `STRIPE_DAILY_DRIP_TEST_ALLOW_OUTSIDE_WINDOW` — optional; set to `true` only with test-mode IDs so prelaunch sandbox events can run
 - `STRIPE_DAILY_DRIP_FLASH_PAYMENT_LINK_URL`
 - `STRIPE_DAILY_DRIP_EARLY_PAYMENT_LINK_URL`
+- `STRIPE_DAILY_DRIP_LATE_PAYMENT_LINK_URL` — new $99 deposit / $299 tuition Payment Link URL
+- `STRIPE_DAILY_DRIP_LATE_PAYMENT_LINK_ID` — ID of that same Payment Link
+- `STRIPE_DAILY_DRIP_LATE_ENROLLMENT_FEE_PRICE_ID` — new one-time $99 deposit Price ID; do not overwrite the original deposit Price ID
+- `STRIPE_DAILY_DRIP_LATE_TUITION_PRICE_ID` — new recurring $299 monthly tuition Price ID, separate from the deposit Price
 
 Reserved for the standard enrollment window:
 
@@ -72,7 +76,7 @@ Because sandbox testing occurs before October 27, set `STRIPE_DAILY_DRIP_LIVEMOD
 7. Complete checkout again with the same email and confirm no second cohort schedule appears.
 8. Send a signed test event with the wrong Payment Link ID and confirm it is ignored.
 9. Test an invalid or missing reusable card and confirm the Customer, Checkout Session, and PaymentIntent receive `atft_daily_drip_status=scheduling_failed`, the webhook returns HTTP 500, and the failed delivery is visible for recovery in Stripe Workbench.
-10. With the sandbox bypass off, confirm $99 tuition events are accepted only during the historical October 27–29 and November 26–27 windows or the December 3–31 window (all Eastern). Keep the old $299 direct Payment Link inactive while preserving webhook recovery for past payments.
+10. With the sandbox bypass off, confirm $99 tuition events are accepted only during the historical October 27–29 and November 26–27 windows or the December 3–26 window (all Eastern). Verify that the website offers only the $299 link after the one-minute cutover while still preserving $299 webhook recovery for prior payments.
 
 Do not put the live Payment Link URL into the production environment until this checklist passes. Before launch, perform one controlled live-mode enrollment and inspect the resulting schedule before making the link public.
 

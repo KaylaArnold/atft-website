@@ -6,7 +6,7 @@ export type { DailyDripTierId } from "@/lib/daily-drip-schedule"
 
 const CHECKOUT_URLS: Record<DailyDripTierId, string> = {
   flash: process.env.STRIPE_DAILY_DRIP_FLASH_PAYMENT_LINK_URL?.trim() ?? "",
-  early: process.env.STRIPE_DAILY_DRIP_EARLY_PAYMENT_LINK_URL?.trim() ?? "",
+  early: process.env.STRIPE_DAILY_DRIP_LATE_PAYMENT_LINK_URL?.trim() ?? "",
   standard: process.env.STRIPE_DAILY_DRIP_STANDARD_PAYMENT_LINK_URL?.trim() ?? "",
 }
 
