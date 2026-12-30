@@ -8,6 +8,7 @@ import { PUBLIC_SCHEDULE, type PublicScheduleEvent } from "@/lib/public-schedule
 const badgeStyles = {
   class: { label: "Public Class", background: "#e6f4ed", color: "#1a6b3c" },
   member: { label: "Members Only", background: "#fef3e2", color: "#7a4f00" },
+  appointment: { label: "Private Session", background: "#fef3e2", color: "#7a4f00" },
   closure: { label: "Office Closed", background: "#fde8e8", color: "#8B1a1a" },
 }
 
